@@ -1,705 +1,668 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Convite Especial — Fim de Semana</title>
-    <style>
-        :root {
-            --bg-dark: #0f1117;
-            --card-bg: rgba(255, 255, 255, 0.06);
-            --card-border: rgba(255, 255, 255, 0.16);
-            --accent-fri: #ff6b35;
-            --accent-fri-glow: rgba(255, 107, 53, 0.35);
-            --accent-sat: #00d2d3;
-            --accent-sat-glow: rgba(0, 210, 211, 0.35);
-            --accent-both: #feca57;
-            --accent-both-glow: rgba(254, 202, 87, 0.35);
-            --text-main: #f8f9fa;
-            --text-muted: #adb5bd;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitor Oliveira | Desenvolvedor Full Stack, Arquitetura & IA</title>
+  <meta name="description" content="Portfólio de Vitor Oliveira — Desenvolvedor Full Stack com forte base em Back-End, Arquitetura de Sistemas, Engenharia de Dados e IA Aplicada (MCP, LangChain, LLMs)." />
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
-        }
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at 15% 15%, rgba(255, 107, 53, 0.22) 0%, transparent 45%),
-                              radial-gradient(circle at 85% 85%, rgba(0, 210, 211, 0.22) 0%, transparent 45%);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            overflow-x: hidden;
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              indigo: '#6366f1',
+              cyan: '#06b6d4',
+              violet: '#8b5cf6',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
         }
+      }
+    };
+  </script>
 
-        .container {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            max-width: 500px;
-            background: rgba(22, 26, 36, 0.95);
-            border: 1px solid var(--card-border);
-            border-radius: 26px;
-            padding: 28px 20px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-            animation: slideUp 0.5s ease-out;
-        }
+  <style>
+    /* Custom subtle grid background */
+    .bg-grid-dark {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .bg-grid-light {
+      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    /* Glassmorphism utility */
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
 
-        .badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 5px 14px;
-            border-radius: 50px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            color: var(--accent-both);
-            margin-bottom: 12px;
-        }
+    /* Gradient text utility */
+    .text-gradient {
+      background: linear-gradient(135deg, #818cf8 0%, #38bdf8 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
-        header {
-            text-align: center;
-            margin-bottom: 22px;
-        }
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        h1 {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 1.9rem;
-            line-height: 1.2;
-            margin-bottom: 8px;
-            color: #ffffff;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-            line-height: 1.45;
-        }
-
-        .input-group {
-            margin-bottom: 18px;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
-
-        .input-group input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1.5px solid var(--card-border);
-            border-radius: 14px;
-            padding: 13px 15px;
-            color: #fff;
-            font-family: inherit;
-            font-size: 16px;
-            outline: none;
-        }
-
-        .input-group input:focus {
-            border-color: var(--accent-both);
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        .sr-radio {
-            position: absolute;
-            opacity: 0;
-            width: 1px;
-            height: 1px;
-            margin: 0;
-        }
-
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .option-card {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            width: 100%;
-            background: var(--card-bg);
-            border: 2px solid var(--card-border);
-            border-radius: 18px;
-            padding: 15px 16px;
-            cursor: pointer;
-            transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        .option-card:active {
-            transform: scale(0.98);
-        }
-
-        .icon-box {
-            width: 46px;
-            height: 46px;
-            border-radius: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .option-info {
-            flex: 1;
-        }
-
-        .option-day {
-            font-size: 0.74rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 2px;
-        }
-
-        .option-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 2px;
-        }
-
-        .option-desc {
-            font-size: 0.83rem;
-            color: var(--text-muted);
-            line-height: 1.35;
-        }
-
-        .radio-circle {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: all 0.2s ease;
-        }
-
-        .radio-circle::after {
-            content: '';
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #fff;
-            transform: scale(0);
-            transition: transform 0.2s ease;
-        }
-
-        /* Pure CSS Checked States */
-        .card-fri .option-day { color: var(--accent-fri); }
-        #opt-sexta:checked + .card-fri,
-        .card-fri.selected {
-            border-color: var(--accent-fri);
-            background: rgba(255, 107, 53, 0.18);
-            box-shadow: 0 6px 20px var(--accent-fri-glow);
-        }
-        #opt-sexta:checked + .card-fri .radio-circle,
-        .card-fri.selected .radio-circle {
-            border-color: var(--accent-fri);
-            background: var(--accent-fri);
-        }
-
-        .card-sat .option-day { color: var(--accent-sat); }
-        #opt-sabado:checked + .card-sat,
-        .card-sat.selected {
-            border-color: var(--accent-sat);
-            background: rgba(0, 210, 211, 0.18);
-            box-shadow: 0 6px 20px var(--accent-sat-glow);
-        }
-        #opt-sabado:checked + .card-sat .radio-circle,
-        .card-sat.selected .radio-circle {
-            border-color: var(--accent-sat);
-            background: var(--accent-sat);
-        }
-
-        .card-both .option-day { color: var(--accent-both); }
-        #opt-ambos:checked + .card-both,
-        .card-both.selected {
-            border-color: var(--accent-both);
-            background: rgba(254, 202, 87, 0.18);
-            box-shadow: 0 6px 20px var(--accent-both-glow);
-        }
-        #opt-ambos:checked + .card-both .radio-circle,
-        .card-both.selected .radio-circle {
-            border-color: var(--accent-both);
-            background: var(--accent-both);
-        }
-
-        .card-none .option-day { color: #ff7675; }
-        #opt-nao:checked + .card-none,
-        .card-none.selected {
-            border-color: #ff7675;
-            background: rgba(255, 118, 117, 0.16);
-        }
-        #opt-nao:checked + .card-none .radio-circle,
-        .card-none.selected .radio-circle {
-            border-color: #ff7675;
-            background: #ff7675;
-        }
-
-        .sr-radio:checked + .option-card .radio-circle::after,
-        .option-card.selected .radio-circle::after {
-            transform: scale(1);
-        }
-
-        /* Response Box */
-        .response-area {
-            background: rgba(0, 0, 0, 0.42);
-            border: 1.5px solid rgba(255, 255, 255, 0.2);
-            border-radius: 18px;
-            padding: 16px;
-            transition: border-color 0.25s ease;
-        }
-
-        .response-area.ready {
-            border-color: rgba(254, 202, 87, 0.65);
-        }
-
-        .preview-label {
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .preview-text {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 12px 14px;
-            border-radius: 12px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            line-height: 1.45;
-            color: #ffffff;
-            margin-bottom: 14px;
-            resize: none;
-            outline: none;
-        }
-
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .btn-action {
-            width: 100%;
-            padding: 15px 18px;
-            border: none;
-            border-radius: 14px;
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            text-decoration: none;
-            text-align: center;
-            transition: opacity 0.2s ease, transform 0.15s ease;
-        }
-
-        .btn-action:active {
-            transform: scale(0.98);
-        }
-
-        .btn-copy {
-            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-            color: #ffffff;
-            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.35);
-        }
-
-        .btn-copy.copied {
-            background: linear-gradient(135deg, #10ac84 0%, #1dd1a1 100%);
-        }
-
-        .btn-whatsapp {
-            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-            color: #ffffff;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
-        }
-
-        .btn-disabled {
-            opacity: 0.45;
-        }
-
-        .options:has(.sr-radio:checked) ~ .response-area {
-            border-color: rgba(254, 202, 87, 0.65);
-        }
-        .options:has(.sr-radio:checked) ~ .response-area .btn-disabled {
-            opacity: 1 !important;
-        }
-
-        .toast-alert {
-            margin-top: 10px;
-            text-align: center;
-            font-size: 0.85rem;
-            color: #feca57;
-            min-height: 20px;
-            font-weight: 600;
-        }
-
-        #confetti-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 999;
-        }
-    </style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366f1;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500/30 selection:text-indigo-300">
 
-    <canvas id="confetti-canvas"></canvas>
+  <!-- Background decorative ambient glows -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-grid-light dark:bg-grid-dark [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"></div>
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-500/15 dark:bg-indigo-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-violet-500/10 dark:bg-violet-600/15 rounded-full blur-3xl"></div>
+  </div>
 
-    <main class="container">
-        <header>
-            <span class="badge">Convite Especial</span>
-            <h1>Bora curtir esse fim de semana?</h1>
-            <p class="subtitle">Toque no dia que você quer ir (ou nos dois!), copie a resposta ou envie direto no WhatsApp.</p>
-        </header>
+  <!-- Sticky Minimalist Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-[#0b1120]/80 glass-card transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2 font-mono font-semibold text-sm sm:text-base tracking-tight hover:opacity-80 transition">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md shadow-indigo-500/20">
+            VO
+          </span>
+          <span class="hidden sm:inline">vitor<span class="text-indigo-500 dark:text-indigo-400">.dev</span></span>
+        </a>
 
-        <div class="input-group">
-            <label for="guest-name">Seu nome (opcional):</label>
-            <input type="text" id="guest-name" placeholder="Digite seu nome aqui...">
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#sobre" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Sobre</a>
+          <a href="#frentes" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Frentes</a>
+          <a href="#ia" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">IA &amp; Agentes</a>
+          <a href="#tecnologias" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Tecnologias</a>
+          <a href="#contato" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Contato</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle & GitHub Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Alternar tema claro/escuro"
+            class="p-2 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:border-indigo-400 dark:hover:border-indigo-500 transition"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <a
+            href="https://github.com/ollywer07"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition shadow-sm"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <!-- Mobile menu button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menu"
+            class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-100/80 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
         </div>
+      </div>
 
-        <section class="options" id="options-list" aria-label="Opções de data">
-            <!-- Opção 1: Sexta -->
-            <input type="radio" name="convite_opcao" id="opt-sexta" value="sexta" class="sr-radio">
-            <label for="opt-sexta" class="option-card card-fri" data-val="sexta">
-                <div class="icon-box">🍖</div>
-                <div class="option-info">
-                    <div class="option-day">Sexta-feira • Dia 20</div>
-                    <div class="option-title">Noite da Costelinha</div>
-                    <div class="option-desc">Costelinha caprichada e resenha boa</div>
-                </div>
-                <div class="radio-circle"></div>
-            </label>
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800/80">
+        <div class="flex flex-col space-y-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#sobre" class="mobile-link px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/60">Sobre</a>
+          <a href="#frentes" class="mobile-link px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/60">Frentes</a>
+          <a href="#ia" class="mobile-link px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/60">IA &amp; Agentes</a>
+          <a href="#tecnologias" class="mobile-link px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/60">Tecnologias</a>
+          <a href="#contato" class="mobile-link px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800/60">Contato</a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-            <!-- Opção 2: Sábado -->
-            <input type="radio" name="convite_opcao" id="opt-sabado" value="sabado" class="sr-radio">
-            <label for="opt-sabado" class="option-card card-sat" data-val="sabado">
-                <div class="icon-box">🍤</div>
-                <div class="option-info">
-                    <div class="option-day">Sábado • Dia 21</div>
-                    <div class="option-title">Moqueca, Piscina & Cerveja</div>
-                    <div class="option-desc">Moqueca de camarão, piscininha e cerveja gelada</div>
-                </div>
-                <div class="radio-circle"></div>
-            </label>
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <!-- Opção 3: Ambos -->
-            <input type="radio" name="convite_opcao" id="opt-ambos" value="ambos" class="sr-radio">
-            <label for="opt-ambos" class="option-card card-both" data-val="ambos">
-                <div class="icon-box">🔥</div>
-                <div class="option-info">
-                    <div class="option-day">Combo Completo • Dias 20 e 21</div>
-                    <div class="option-title">Vou nos dois dias!</div>
-                    <div class="option-desc">Presença garantida na costelinha e na moqueca</div>
-                </div>
-                <div class="radio-circle"></div>
-            </label>
+    <!-- 1. Hero Section -->
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-24 text-center flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 mb-6">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        Aberto a conexões &amp; novos desafios
+      </div>
 
-            <!-- Opção 4: Não -->
-            <input type="radio" name="convite_opcao" id="opt-nao" value="nao" class="sr-radio">
-            <label for="opt-nao" class="option-card card-none" data-val="nao">
-                <div class="icon-box">😢</div>
-                <div class="option-info">
-                    <div class="option-day">Dessa vez não dá</div>
-                    <div class="option-title">Não vou conseguir ir</div>
-                    <div class="option-desc">Fica para a próxima oportunidade</div>
-                </div>
-                <div class="radio-circle"></div>
-            </label>
-        </section>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-5">
+        <span class="text-gradient">Vitor Oliveira</span> <span class="inline-block animate-float">🚀</span>
+      </h1>
 
-        <section class="response-area" id="response-area">
-            <div class="preview-label">
-                <span>Sua resposta:</span>
-                <span id="status-badge">Toque acima para escolher</span>
+      <p class="text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl font-medium leading-relaxed mb-8">
+        Desenvolvedor <span class="text-slate-900 dark:text-white font-semibold">Full Stack</span> &nbsp;|&nbsp; Back-End, Arquitetura de Sistemas &amp; Engenharia Orientada a IA
+      </p>
+
+      <!-- Hero CTAs -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a
+          href="#tecnologias"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 hover:brightness-110 shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5"
+        >
+          <span>Ver Tecnologias</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+
+        <a
+          href="mailto:vsoliveirads@gmail.com"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 text-slate-800 dark:text-slate-100 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:-translate-y-0.5 glass-card"
+        >
+          <span>Entrar em Contato</span>
+        </a>
+
+        <a
+          href="https://github.com/ollywer07"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/70 text-slate-800 dark:text-slate-100 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all hover:-translate-y-0.5 glass-card"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Sobre mim -->
+    <section id="sobre" class="py-12 scroll-mt-20 reveal">
+      <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 p-6 sm:p-10 shadow-sm glass-card">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="text-2xl">👨‍💻</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Sobre mim</h2>
+        </div>
+        <div class="space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+          <p>
+            Desenvolvedor <strong class="text-slate-900 dark:text-white font-semibold">Full Stack</strong> com forte base em <strong class="text-slate-900 dark:text-white font-semibold">Back-End e Arquitetura de Sistemas</strong>, focado na construção de aplicações corporativas robustas, escaláveis e de alta disponibilidade. Atuo de ponta a ponta — desde a modelagem de dados e APIs críticas até a entrega de interfaces web e mobile — utilizando <strong class="text-slate-900 dark:text-white font-semibold">Inteligência Artificial integrada ao fluxo de engenharia</strong> para acelerar entregas sem abrir mão da qualidade arquitetural.
+          </p>
+          <p>
+            Meu objetivo é resolver problemas reais de negócio unindo engenharia de software sólida, performance em bancos de dados e automação inteligente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Principais Frentes de Atuação -->
+    <section id="frentes" class="py-12 scroll-mt-20 reveal">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="text-2xl">🚀</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Principais Frentes de Atuação</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="group rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 p-6 glass-card hover:border-indigo-500/60 dark:hover:border-indigo-500/60 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-indigo-500/10">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-500/10 text-2xl mb-4 group-hover:scale-110 transition-transform">
+            🏗️
+          </div>
+          <h3 class="text-lg font-bold mb-3 text-slate-900 dark:text-white">
+            Back-End, Arquitetura &amp; Full Stack
+          </h3>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Desenvolvimento completo de aplicações web, mobile e serviços distribuídos com Java, Go, Python, Node.js, Maker, TypeScript e JavaScript. Experiência prática com APIs RESTful, concorrência, integração entre sistemas e construção de interfaces responsivas e híbridas (HTML5, CSS3, Bootstrap e Ionic).
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="group rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 p-6 glass-card hover:border-cyan-500/60 dark:hover:border-cyan-500/60 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-cyan-500/10">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-cyan-500/10 text-2xl mb-4 group-hover:scale-110 transition-transform">
+            🗄️
+          </div>
+          <h3 class="text-lg font-bold mb-3 text-slate-900 dark:text-white">
+            Engenharia de Dados &amp; Bancos Relacionais
+          </h3>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Ampla vivência com PostgreSQL, Microsoft SQL Server e Oracle, atuando na modelagem relacional, criação de procedures e triggers, tuning de consultas, integrações e garantia de integridade e segurança em ambientes de produção.
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="group rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 p-6 glass-card hover:border-violet-500/60 dark:hover:border-violet-500/60 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-violet-500/10">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-violet-500/10 text-2xl mb-4 group-hover:scale-110 transition-transform">
+            🤖
+          </div>
+          <h3 class="text-lg font-bold mb-3 text-slate-900 dark:text-white">
+            Engenharia Orientada a IA, Agentes &amp; MCP
+          </h3>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Aplicação prática de IA Generativa tanto no produto quanto na esteira de desenvolvimento (SDD). Trabalho com LangChain, MCP (<em>Model Context Protocol</em>), APIs de LLMs e scikit-learn para construir fluxos agênticos, conectar agentes inteligentes a bancos de dados, APIs e ferramentas internas, e automatizar processos complexos de negócio.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Inteligência Artificial, Agentes & LLMs (Highlighted Section) -->
+    <section id="ia" class="py-12 scroll-mt-20 reveal">
+      <div class="relative rounded-3xl p-[1px] bg-gradient-to-br from-indigo-500/50 via-cyan-500/30 to-violet-500/50 shadow-lg shadow-indigo-500/10">
+        <div class="rounded-3xl bg-white/95 dark:bg-[#0f172a]/95 p-6 sm:p-10 glass-card">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🧠</span>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Inteligência Artificial, Agentes &amp; LLMs</h2>
+            </div>
+            <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+              AI-Native Engineering
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-indigo-400/60 transition">
+              <h3 class="font-semibold text-base mb-1.5 flex items-center gap-2">
+                <span>🔄</span> Fluxos Agênticos &amp; MCP
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Conexão de agentes inteligentes a bancos de dados, APIs e ferramentas internas via <strong class="text-slate-900 dark:text-white">Model Context Protocol (MCP)</strong>.
+              </p>
             </div>
 
-            <textarea id="preview-text" class="preview-text" rows="3" readonly placeholder="👆 Toque em uma das opções acima para gerar sua resposta..."></textarea>
-
-            <div class="btn-group">
-                <button type="button" class="btn-action btn-copy btn-disabled" id="btn-copy">
-                    <span id="copy-icon">📋</span>
-                    <span id="copy-label">Copiar Resposta</span>
-                </button>
-                <a class="btn-action btn-whatsapp btn-disabled" id="btn-whatsapp" href="https://wa.me/">
-                    <span>💬</span>
-                    <span>Enviar pelo WhatsApp</span>
-                </a>
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-cyan-400/60 transition">
+              <h3 class="font-semibold text-base mb-1.5 flex items-center gap-2">
+                <span>🤖</span> Orquestração &amp; Modelos
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Integração com <strong class="text-slate-900 dark:text-white">APIs de LLMs</strong>, <strong class="text-slate-900 dark:text-white">OpenAI</strong>, <strong class="text-slate-900 dark:text-white">LangChain</strong> e <strong class="text-slate-900 dark:text-white">scikit-learn</strong>.
+              </p>
             </div>
-            <div class="toast-alert" id="toast-alert"></div>
-        </section>
-    </main>
 
-    <script>
-        (function () {
-            var mensagens = {
-                sexta: "Fala! Tô dentro do convite! 🍖 Vou na *Sexta (dia 20)* pra comer aquela costelinha!",
-                sabado: "Fala! Tô dentro do convite! 🍤🏊‍♂️🍺 Vou no *Sábado* pra moqueca de camarão, piscininha e cerveja!",
-                ambos: "Fala! Tô dentro do combo completo! 🔥 Vou na *Sexta (dia 20)* pra costelinha E no *Sábado* pra moqueca de camarão, piscininha e cerveja!",
-                nao: "Fala! Obrigado pelo convite, mas infelizmente dessa vez não vou conseguir ir. Marcamos na próxima! 🙏"
-            };
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-violet-400/60 transition">
+              <h3 class="font-semibold text-base mb-1.5 flex items-center gap-2">
+                <span>⚡</span> SDD (Software Development Driven by AI)
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Uso estratégico de IA Generativa na esteira de engenharia para acelerar entregas mantendo rigor arquitetural.
+              </p>
+            </div>
 
-            var radios = document.querySelectorAll('input[name="convite_opcao"]');
-            var labels = document.querySelectorAll('.option-card');
-            var nameInput = document.getElementById('guest-name');
-            var campoTexto = document.getElementById('preview-text');
-            var areaResposta = document.getElementById('response-area');
-            var badge = document.getElementById('status-badge');
-            var btnCopy = document.getElementById('btn-copy');
-            var btnWa = document.getElementById('btn-whatsapp');
-            var toastEl = document.getElementById('toast-alert');
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-emerald-400/60 transition">
+              <h3 class="font-semibold text-base mb-1.5 flex items-center gap-2">
+                <span>🛠️</span> Automação Inteligente
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Construção de ferramentas e fluxos para automatizar processos complexos de negócio.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            function getOpcaoSelecionada() {
-                for (var i = 0; i < radios.length; i++) {
-                    if (radios[i].checked) {
-                        return radios[i].value;
-                    }
-                }
-                return null;
-            }
+    <!-- 5. Tecnologias & Ferramentas -->
+    <section id="tecnologias" class="py-12 scroll-mt-20 reveal">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="text-2xl">🛠️</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Tecnologias &amp; Ferramentas</h2>
+      </div>
 
-            function gerarTextoFinal(escolha) {
-                if (!escolha || !mensagens[escolha]) return '';
-                var nome = nameInput ? nameInput.value.trim() : '';
-                var base = mensagens[escolha];
-                return nome ? ('Aqui é *' + nome + '*! ' + base) : base;
-            }
+      <!-- Linguagens e Frameworks -->
+      <div class="mb-10">
+        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2 text-slate-800 dark:text-slate-200">
+          <span>💻</span> Linguagens e Frameworks
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-indigo-500/50 transition">
+            <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" width="28" height="28" alt="Java" class="w-7 h-7 object-contain" />
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg" width="28" height="28" alt="Spring Boot" class="w-7 h-7 object-contain" />
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Java &amp; Spring Boot</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Back-end corporativo seguro, performático e escalável</p>
+            </div>
+          </div>
 
-            function montarUrlWhatsapp(texto) {
-                return 'https://wa.me/?text=' + encodeURIComponent(texto);
-            }
+          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-indigo-500/50 transition">
+            <div class="flex items-center shrink-0 pt-0.5">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original-wordmark.svg" width="36" height="28" alt="Go" class="w-9 h-7 object-contain" />
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Go (Golang)</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Serviços distribuídos, concorrência e alta performance</p>
+            </div>
+          </div>
 
-            function mostrarAviso(texto) {
-                if (!toastEl) return;
-                toastEl.textContent = texto;
-                setTimeout(function () {
-                    if (toastEl.textContent === texto) {
-                        toastEl.textContent = '';
-                    }
-                }, 3500);
-            }
+          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-indigo-500/50 transition">
+            <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="28" height="28" alt="Python" class="w-7 h-7 object-contain" />
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/scikitlearn/scikitlearn-original.svg" width="28" height="28" alt="scikit-learn" class="w-7 h-7 object-contain" />
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Python &amp; scikit-learn</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Scripts, automações, fluxos agênticos e integrações com IA</p>
+            </div>
+          </div>
 
-            function resetarBotaoCopiar() {
-                btnCopy.classList.remove('copied');
-                document.getElementById('copy-icon').textContent = '📋';
-                document.getElementById('copy-label').textContent = 'Copiar Resposta';
-            }
+          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-indigo-500/50 transition">
+            <div class="flex items-center shrink-0 pt-0.5">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="28" height="28" alt="Node.js" class="w-7 h-7 object-contain" />
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Node.js</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">APIs e serviços assíncronos</p>
+            </div>
+          </div>
 
-            function sincronizarInterface(dispararConfete) {
-                var escolha = getOpcaoSelecionada();
+          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-indigo-500/50 transition">
+            <div class="flex items-center gap-1 shrink-0 pt-0.5">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" width="24" height="24" alt="HTML5" class="w-6 h-6 object-contain" />
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" width="24" height="24" alt="CSS3" class="w-6 h-6 object-contain" />
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-original.svg" width="24" height="24" alt="Bootstrap" class="w-6 h-6 object-contain" />
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">HTML5, CSS3 &amp; Bootstrap</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Interfaces modernas e responsivas</p>
+            </div>
+          </div>
 
-                for (var i = 0; i < labels.length; i++) {
-                    var val = labels[i].getAttribute('data-val');
-                    if (val === escolha) {
-                        labels[i].classList.add('selected');
-                    } else {
-                        labels[i].classList.remove('selected');
-                    }
-                }
+          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-indigo-500/50 transition">
+            <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" width="26" height="26" alt="JavaScript" class="w-6 h-6 rounded-sm object-contain" />
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" width="26" height="26" alt="TypeScript" class="w-6 h-6 rounded-sm object-contain" />
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">JavaScript &amp; TypeScript</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Front-end e back-end com tipagem e produtividade</p>
+            </div>
+          </div>
 
-                if (!escolha) return;
+          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-indigo-500/50 transition">
+            <div class="flex items-center shrink-0 pt-0.5">
+              <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/ionic/ionic-original.svg" width="28" height="28" alt="Ionic" class="w-7 h-7 object-contain" />
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Ionic Framework</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Aplicativos híbridos de alta performance</p>
+            </div>
+          </div>
 
-                var textoFinal = gerarTextoFinal(escolha);
-                campoTexto.value = textoFinal;
-                areaResposta.classList.add('ready');
-                badge.textContent = 'Pronto para enviar!';
+          <div class="flex items-start gap-4 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-indigo-500/50 transition">
+            <div class="flex items-center justify-center w-7 h-7 shrink-0 text-xl pt-0.5">
+              ⚙️
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Maker</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Desenvolvimento ágil e corporativo com low-code/no-code</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-                btnCopy.classList.remove('btn-disabled');
-                btnWa.classList.remove('btn-disabled');
-                btnWa.href = montarUrlWhatsapp(textoFinal);
+      <!-- Bancos de Dados & Engenharia de Dados -->
+      <div class="mb-10">
+        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2 text-slate-800 dark:text-slate-200">
+          <span>🗄️</span> Bancos de Dados &amp; Engenharia de Dados
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-cyan-500/50 transition">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" width="28" height="28" alt="PostgreSQL" class="w-7 h-7 shrink-0 object-contain mt-0.5" />
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">PostgreSQL</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Modelagem relacional, procedures, triggers e tuning</p>
+            </div>
+          </div>
 
-                if (dispararConfete && escolha !== 'nao') {
-                    soltarConfetes();
-                }
-            }
+          <div class="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-cyan-500/50 transition">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" width="28" height="28" alt="SQL Server" class="w-7 h-7 shrink-0 object-contain mt-0.5 dark:brightness-125" />
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Microsoft SQL Server</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Integrações, performance e segurança em produção</p>
+            </div>
+          </div>
 
-            for (var i = 0; i < radios.length; i++) {
-                radios[i].addEventListener('change', function () {
-                    resetarBotaoCopiar();
-                    sincronizarInterface(true);
-                });
-            }
+          <div class="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 glass-card hover:border-cyan-500/50 transition">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" width="28" height="28" alt="Oracle" class="w-7 h-7 shrink-0 object-contain mt-0.5" />
+            <div>
+              <h4 class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white">Oracle</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Ambientes corporativos críticos e integridade de dados</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-            for (var j = 0; j < labels.length; j++) {
-                labels[j].addEventListener('click', function () {
-                    var self = this;
-                    setTimeout(function () {
-                        var val = self.getAttribute('data-val');
-                        var r = document.getElementById('opt-' + val);
-                        if (r && !r.checked) {
-                            r.checked = true;
-                        }
-                        resetarBotaoCopiar();
-                        sincronizarInterface(true);
-                    }, 10);
-                });
-            }
+      <!-- Arquitetura & Outras Habilidades -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4 flex items-center gap-2 text-slate-800 dark:text-slate-200">
+          <span>🔧</span> Arquitetura &amp; Outras Habilidades
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 text-sm glass-card">
+            <span class="text-lg">📡</span>
+            <span>Criação e integração de <strong class="font-semibold text-slate-900 dark:text-white">APIs RESTful</strong></span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 text-sm glass-card">
+            <span class="text-lg">⚡</span>
+            <span>Concorrência e <strong class="font-semibold text-slate-900 dark:text-white">serviços distribuídos</strong></span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 text-sm glass-card">
+            <span class="text-lg">🧩</span>
+            <span><strong class="font-semibold text-slate-900 dark:text-white">MCP</strong> e integração com <strong class="font-semibold text-slate-900 dark:text-white">LangChain / LLMs</strong></span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 text-sm glass-card">
+            <span class="text-lg">📐</span>
+            <span>Interfaces responsivas e foco em usabilidade</span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 text-sm glass-card">
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" width="20" height="20" alt="Git" class="w-5 h-5 object-contain shrink-0" />
+            <span><strong class="font-semibold text-slate-900 dark:text-white">Git / GitHub</strong> para versionamento e colaboração</span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white/70 dark:bg-slate-900/60 text-sm glass-card">
+            <span class="text-lg">☁️</span>
+            <span>Deploy, manutenção e observabilidade em produção</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            nameInput.addEventListener('input', function () {
-                sincronizarInterface(false);
-            });
+    <!-- 6. Contato -->
+    <section id="contato" class="py-12 scroll-mt-20 reveal">
+      <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800/90 bg-white/75 dark:bg-slate-900/65 p-8 sm:p-12 text-center glass-card shadow-sm">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-500/10 text-3xl mb-5">
+          📬
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Vamos conversar?</h2>
+        <p class="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+          🔎 Aberto a conexões, troca técnica e novos desafios envolvendo <strong class="text-slate-900 dark:text-white">desenvolvimento Full Stack</strong>, <strong class="text-slate-900 dark:text-white">arquitetura de sistemas</strong> e <strong class="text-slate-900 dark:text-white">engenharia aplicada com IA</strong>. Vamos conversar?
+        </p>
 
-            btnCopy.addEventListener('click', function () {
-                var escolha = getOpcaoSelecionada();
-                if (!escolha) {
-                    mostrarAviso('⚠️ Toque em uma das opções acima primeiro!');
-                    return;
-                }
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6">
+          <a
+            href="mailto:vsoliveirads@gmail.com"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition shadow-md shadow-indigo-500/20"
+          >
+            <span>✉️</span>
+            <span>vsoliveirads@gmail.com</span>
+          </a>
 
-                sincronizarInterface(false);
-                var texto = campoTexto.value;
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 hover:border-indigo-500 dark:hover:border-indigo-400 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+            </svg>
+            <span id="copy-email-label">Copiar email</span>
+          </button>
 
-                function sucessoCopia() {
-                    btnCopy.classList.add('copied');
-                    document.getElementById('copy-icon').textContent = '✅';
-                    document.getElementById('copy-label').textContent = 'Resposta Copiada!';
-                    mostrarAviso('Copiado! Agora cole no WhatsApp.');
-                    setTimeout(resetarBotaoCopiar, 3500);
-                }
+          <a
+            href="https://github.com/ollywer07"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-500 dark:hover:border-indigo-400 transition"
+          >
+            <span>🐙</span>
+            <span>github.com/ollywer07</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-                try {
-                    campoTexto.focus();
-                    campoTexto.select();
-                    campoTexto.setSelectionRange(0, 99999);
-                    if (document.execCommand('copy')) {
-                        sucessoCopia();
-                        return;
-                    }
-                } catch (e) {}
+  </main>
 
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(texto).then(sucessoCopia).catch(function () {
-                        mostrarAviso('Texto selecionado! Toque em "Copiar" no menu do celular.');
-                    });
-                } else {
-                    mostrarAviso('Texto selecionado! Toque em "Copiar" no menu do celular.');
-                }
-            });
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>&copy; <span id="current-year"></span> Vitor Oliveira. Todos os direitos reservados.</p>
+      <p class="font-mono">Construído para GitHub Pages</p>
+    </div>
+  </footer>
 
-            // Redirecionamento direto na mesma aba para o app WhatsApp receber o parâmetro ?text= sem perda no redirect
-            btnWa.addEventListener('click', function (e) {
-                e.preventDefault();
-                var escolha = getOpcaoSelecionada();
-                if (!escolha) {
-                    mostrarAviso('⚠️ Toque em uma das opções acima primeiro!');
-                    return;
-                }
-                var textoFinal = gerarTextoFinal(escolha);
-                campoTexto.value = textoFinal;
-                var url = montarUrlWhatsapp(textoFinal);
-                btnWa.href = url;
-                window.location.href = url;
-            });
+  <!-- Interactive Scripts -->
+  <script>
+    // Set current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
 
-            window.addEventListener('pageshow', function () {
-                sincronizarInterface(false);
-            });
+    // Theme toggle (Light / Dark mode with localStorage persistence)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
 
-            // Confetes leves
-            var canvas = document.getElementById('confetti-canvas');
-            var ctx = canvas ? canvas.getContext('2d') : null;
-            var particles = [];
-            var animId = null;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      htmlEl.classList.remove('dark');
+    } else {
+      htmlEl.classList.add('dark');
+    }
 
-            function ajustarCanvas() {
-                if (!canvas) return;
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', ajustarCanvas);
-            ajustarCanvas();
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      const isDark = htmlEl.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
 
-            function soltarConfetes() {
-                if (!ctx) return;
-                var cores = ['#ff6b35', '#00d2d3', '#feca57', '#ff9ff3', '#54a0ff', '#1dd1a1'];
-                particles = [];
-                for (var i = 0; i < 60; i++) {
-                    particles.push({
-                        x: canvas.width / 2,
-                        y: canvas.height * 0.45,
-                        vx: (Math.random() - 0.5) * 14,
-                        vy: (Math.random() - 0.8) * 14 - 3,
-                        size: Math.random() * 7 + 4,
-                        color: cores[Math.floor(Math.random() * cores.length)],
-                        rotation: Math.random() * 360,
-                        rotSpeed: (Math.random() - 0.5) * 10,
-                        alpha: 1
-                    });
-                }
-                if (!animId) animarConfetes();
-            }
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
 
-            function animarConfetes() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (var i = particles.length - 1; i >= 0; i--) {
-                    var p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += 0.35;
-                    p.vx *= 0.98;
-                    p.rotation += p.rotSpeed;
-                    p.alpha -= 0.016;
-                    if (p.alpha <= 0) {
-                        particles.splice(i, 1);
-                        continue;
-                    }
-                    ctx.save();
-                    ctx.globalAlpha = p.alpha;
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate((p.rotation * Math.PI) / 180);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-                    ctx.restore();
-                }
-                if (particles.length > 0) {
-                    animId = requestAnimationFrame(animarConfetes);
-                } else {
-                    animId = null;
-                }
-            }
-        })();
-    </script>
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Copy email to clipboard with fallback (compatible with iframes)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyEmailLabel = document.getElementById('copy-email-label');
+    const emailAddress = 'vsoliveirads@gmail.com';
+
+    copyEmailBtn.addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = emailAddress;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'absolute';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        copyEmailLabel.textContent = 'Copiado! ✓';
+        copyEmailBtn.classList.add('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
+        setTimeout(() => {
+          copyEmailLabel.textContent = 'Copiar email';
+          copyEmailBtn.classList.remove('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400');
+        }, 2500);
+      } catch (err) {
+        copyEmailLabel.textContent = 'Erro ao copiar';
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    });
+
+    // Scroll reveal animation with IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
